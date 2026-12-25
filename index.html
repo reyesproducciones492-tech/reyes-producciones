@@ -124,5 +124,22 @@ footer{background:#041020;color:#bbb;text-align:center;padding:22px;font-size:13
   © 2026 REYES PRODUCCIONES · Momentos que trascienden
 </footer>
 
-</body>
+<script>
+document.querySelectorAll('#galeria img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+
+  img.addEventListener('click', () => {
+    const visor = document.createElement('div');
+    visor.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;cursor:zoom-out;';
+
+    const ampliada = document.createElement('img');
+    ampliada.src = img.src;
+    ampliada.style.cssText = 'max-width:95%;max-height:90vh;object-fit:contain;border-radius:8px;';
+
+    visor.appendChild(ampliada);
+    visor.addEventListener('click', () => visor.remove());
+    document.body.appendChild(visor);
+  });
+});
+</script>
 </html>
